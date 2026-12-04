@@ -4,6 +4,7 @@ from drafter import (
     route,
     start_server,
     set_site_information,
+    add_website_css,
     Page,
     Text,
     Button,
@@ -197,6 +198,23 @@ set_site_information(
     links=[],
 )
 
+add_website_css(
+    """
+    button, input[type="submit"] {
+        background-color: #d9534f;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover, input[type="submit"]:hover {
+        background-color: #c9302c;
+    }
+    """
+)
+
 # --- Unit Tests ---
 assert_equal(clean_message("  hello world  "), "helloworld")
 assert_equal(clean_message("   "), "")
@@ -232,4 +250,3 @@ assert_equal(
 )
 
 start_server(State("", 10, True, []))
-

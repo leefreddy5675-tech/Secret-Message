@@ -17,6 +17,7 @@ from bakery import assert_equal
 
 ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 MAX_MESSAGE_LENGTH = 20
+GRID_SIZE_OPTIONS = ["8", "10", "12", "15", "18", "22", "25"]
 
 
 @dataclass
@@ -80,7 +81,7 @@ def index(state: State) -> Page:
             TextBox("user_text", state.current_message),
             LineBreak(),
             Text("Choose Grid Size:"),
-            SelectBox("selected_size", ["8", "10", "12"], str(state.grid_size)),
+            SelectBox("selected_size", GRID_SIZE_OPTIONS, str(state.grid_size)),
             LineBreak(),
             CheckBox("use_uppercase", state.uppercase_only),
             Text("Hide message in ALL CAPS"),
@@ -257,10 +258,14 @@ assert_equal(
     too_long_error(State(long_msg, 10, False, [])),
 )
 
-# Test valid message routing
+# Test valid message routing (including larger grid size)
 assert_equal(
     check_message(State("", 10, True, []), "secret", "10", True),
     confirm_message(State("secret", 10, True, [])),
+)
+assert_equal(
+    check_message(State("", 10, True, []), "hiddenmessage", "22", True),
+    confirm_message(State("hiddenmessage", 22, True, [])),
 )
 
 # Test deny_message and back_to_start routes
